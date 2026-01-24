@@ -1,4 +1,4 @@
-### 1. Data collection (EuroScope Plugin)
+### 1. Data collection (EuroScope plugin)
 
 A EuroScope plugin continuously collects information about **all inbound aircraft**, including:
 - Current position and altitude  
@@ -39,7 +39,7 @@ Once all inbound aircraft have an estimated landing time, AMAN builds and manage
 
 ---
 
-#### 3.2 Sequencing Horizon (≈ 30 minutes before landing)  
+#### 3.2 Sequencing horizon (≈ 30 minutes before landing)  
 **Purpose:** Active arrival management  
 
 - AMAN schedules **target landing times**
@@ -55,7 +55,7 @@ This is where controllers:
 
 ---
 
-#### 3.3 Locked Horizon (≈ 10 minutes before landing)  
+#### 3.3 Locked horizon (≈ 10 minutes before landing)  
 **Purpose:** Stability close to touchdown  
 
 - The arrival sequence is **frozen**
@@ -64,7 +64,7 @@ This is where controllers:
 
 ---
 
-### 4. Timeline & Controller Advisories
+### 4. Timeline & controller advisories
 
 Each aircraft is placed on a **runway timeline** based on its scheduled landing time.
 
