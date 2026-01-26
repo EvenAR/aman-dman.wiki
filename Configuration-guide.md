@@ -9,7 +9,7 @@ To be able to connect the AMAN to an airport, the airport location and all its r
 
 ## `settings.yaml`
 
-This defines general application settings, including available timeline configurations for each airport.
+This defines general application settings and timeline configurations for each airport.
 
 
 ## `stars/<airport-icao>.yaml`
