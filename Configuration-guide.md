@@ -12,6 +12,6 @@ To be able to connect the AMAN to an airport, the airport location and all its r
 This defines the available timeline configurations for each airport.
 
 
-## stars/<airport-icao>.yaml
+## `stars/<airport-icao>.yaml`
 
 These files should define typical altitudes and airspeed along each STAR for an airport. This will make descent trajectories and estimated landing times more accurate.
