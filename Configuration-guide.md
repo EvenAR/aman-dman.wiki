@@ -6,6 +6,19 @@ This application comes with a set of config files. See example configurations [h
 
 To be able to connect the AMAN to an airport, the airport location and all its runway thresholds must be defined in this file.
 
+### Independent Runway Systems
+In the airports.yaml, you can also define independent runway systems.
+
+```yml
+independentRunwaySystems:
+  - ["07L"]
+  - ["07C", "07R"]
+  - ["25R"]
+  - ["25C", "25L"]
+```
+
+Aircraft approaching runways in different runway systems will be treated as independent for the sequencing logic.
+For example, aircraft approaching 07L and 07R are independent while 07C and 07R are treated as dependent. 
 
 ## `settings.yaml`
 
