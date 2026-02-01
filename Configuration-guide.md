@@ -8,7 +8,6 @@ To be able to connect the AMAN to an airport, the airport location and all its r
 
 ### Independent Runway Systems
 
-By default all runways of an airport are considered to be a single system where all runways are dependent. 
 In the airports.yaml, you can also define independent runway systems.
 
 ```yml
@@ -24,6 +23,7 @@ For example, aircraft approaching 07L and 07R are independent while 07C and 07R 
 
 For runways that are part of the same system (dependent), arrivals will be scheduled using a staggered/segregated pattern based on the configured minimum separation.
 
+By default all runways of an airport are considered to be a single system where all runways are dependent.
 
 ## `settings.yaml`
 
