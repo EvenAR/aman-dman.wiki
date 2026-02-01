@@ -7,6 +7,8 @@ This application comes with a set of config files. See example configurations [h
 To be able to connect the AMAN to an airport, the airport location and all its runway thresholds must be defined in this file.
 
 ### Independent Runway Systems
+
+By default all runways of an airport are considered to be a single system where all runways are dependent. 
 In the airports.yaml, you can also define independent runway systems.
 
 ```yml
@@ -20,9 +22,8 @@ independentRunwaySystems:
 Aircraft approaching runways in different runway systems will be treated as independent for the sequencing logic.
 For example, aircraft approaching 07L and 07R are independent while 07C and 07R are treated as dependent.
 
-### Dependent runways
+For runways that are part of the same system, arrivals will be scheduled using a staggered/segregated pattern based on the configured minimum separation.
 
-Landings on dependent runways will be scheduled using a staggered/segregated pattern based on the configured minimum separation.
 
 ## `settings.yaml`
 
