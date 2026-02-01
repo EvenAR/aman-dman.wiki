@@ -18,7 +18,9 @@ independentRunwaySystems:
 ```
 
 Aircraft approaching runways in different runway systems will be treated as independent for the sequencing logic.
-For example, aircraft approaching 07L and 07R are independent while 07C and 07R are treated as dependent. 
+For example, aircraft approaching 07L and 07R are independent while 07C and 07R are treated as dependent.
+
+Landings on dependent runways will be scheduled using a staggered/segregated pattern based on the configured minimum separation.
 
 ## `settings.yaml`
 
