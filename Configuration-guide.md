@@ -8,7 +8,7 @@ To be able to connect the AMAN to an airport, the airport location and all its r
 
 ### Sequencing horizons
 
-Custom time horizons can be customized per airport using the [ISO_8601 duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations). 
+Custom time horizons can be configured per airport using the [ISO_8601 duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations). 
 
 ```yaml
 sequencingHorizon: PT30M 
