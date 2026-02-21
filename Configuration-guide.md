@@ -6,6 +6,15 @@ This application comes with a set of config files. See example configurations [h
 
 To be able to connect the AMAN to an airport, the airport location and all its runway thresholds must be defined in this file.
 
+### Sequencing horizons
+
+Custom time horizons can be customized per airport using the [ISO_8601 duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations). 
+
+```yaml
+sequencingHorizon: PT30M 
+lockedHorizon: PT10M
+```
+
 ### Independent Runway Systems
 
 In the airports.yaml, you can also define independent runway systems.
