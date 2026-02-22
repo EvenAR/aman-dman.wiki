@@ -28,6 +28,8 @@ From this, AMAN computes an **Estimated Landing Time (ELDT)** for every aircraft
 
 Once all inbound aircraft have an estimated landing time, AMAN builds and manages the arrival sequence using **three planning horizons**.
 
+ℹ️ The planning horizons are customizable.
+
 #### 3.1 Eligibility Horizon  
 **Purpose:** Traffic awareness and early planning  
 
