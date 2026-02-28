@@ -6,9 +6,9 @@ This application comes with a set of config files. See example configurations [h
 
 This contains the core configuration for each airport.
 
-### Basic airport details
-
-As a minimum, the airport ICAO, location and its runway thresholds must be defined.
+As a minimum, you must define:
+- the airport location: this is used for fetching wind information
+- runway threshold locations: these are used as the last point in the descent trajectory calculations
 
 ### Sequencing horizons
 
