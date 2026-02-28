@@ -41,4 +41,4 @@ This defines general application settings and timeline configurations for each a
 
 ## `stars/<airport-icao>.yaml`
 
-These files should define typical altitudes and airspeed along each STAR for an airport. This will make descent trajectories and estimated landing times more accurate.
+These files should define typical altitudes and airspeed along each STAR for an airport. This will make descent trajectories and estimated landing times more accurate. Make sure the STAR names and fixes match exactly with the ones defined in the EuroScope .ese sector file. If the STAR names contains special characters you should also make sure that the yaml file is saved with [ANSI/Windows-1252 character encoding](http://www.alanwood.net/demos/ansi.html).
