@@ -4,7 +4,11 @@ This application comes with a set of config files. See example configurations [h
 
 ## `airports.yaml`
 
-To be able to connect the AMAN to an airport, the airport location and all its runway thresholds must be defined in this file.
+This contains the core configuration for each airport.
+
+### Basic airport details
+
+As a minimum, the airport ICAO, location and its runway thresholds must be defined.
 
 ### Sequencing horizons
 
