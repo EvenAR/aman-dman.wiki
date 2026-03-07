@@ -40,17 +40,18 @@ By default all runways of an airport are considered to be a single system where 
 
 ### Metering points
 
-Metering points can be used to group and display aircraft by arrival entry fix rather than by runway. This is useful for modeling upstream arrival streams, showing where traffic enters the system, and building timelines around flow-in points instead of touchdown time. Example of metering points are feeder fixes (often STAR starting points).
-
-The master client calculates STA and ETA for each configured metering point and publishes them to slave clients. Slave clients can then configure timeline views based on those published times.
-
-Note that TTL and TTG advisories are still based on the landing sequence and landing time, not the metering point time.
+Metering points can be used to group and display aircraft by arrival entry fix rather than by runway. This is useful for modeling upstream arrival streams, showing where traffic enters the system, and building timelines around flow-in points instead of touchdown time.
 
 ```yaml
 airports:
   ENGM:
     meteringPoints: ["LUNIP", "ADOPI", "ESEBA", "BELGU", "INREX", "RIPAM", "VALPU", "INSUV", "TITLA", "BAVAD"]
 ```
+
+The master client calculates STA and ETA for each configured metering point and publishes them to slave clients. Slave clients can then configure timeline views based on those published times.
+
+> [!NOTE]  
+> TTL and TTG advisories are still based on the landing sequence and landing time, not the metering point time.
 
 The metering points can be referenced in the timeline configurations in `settings.yaml`:
 
