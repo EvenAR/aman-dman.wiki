@@ -47,7 +47,22 @@ The master client calculates STA and ETA for each configured metering point and 
 Note that TTL and TTG advisories are still based on the landing sequence and landing time, not the metering point time.
 
 ```yaml
-meteringPoints: ["LUNIP", "ADOPI", "ESEBA", "BELGU", "INREX", "RIPAM", "VALPU", "INSUV", "TITLA", "BAVAD"]
+airports:
+  ENGM:
+    meteringPoints: ["LUNIP", "ADOPI", "ESEBA", "BELGU", "INREX", "RIPAM", "VALPU", "INSUV", "TITLA", "BAVAD"]
+```
+
+The metering points can be referenced in the timeline configurations in `settings.yaml`:
+
+```yaml
+timelines:
+  ENGM:
+    - timelineTitle: "VALPU / INSUV"
+      arrivalLabelLayoutId: osloArr
+      left:
+        meteringPoints: ["VALPU"]
+      right:
+        meteringPoints: ["INSUV"]
 ```
 
 ## `settings.yaml`
