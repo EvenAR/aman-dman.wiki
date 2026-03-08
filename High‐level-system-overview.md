@@ -3,7 +3,8 @@
 A EuroScope plugin continuously collects information about **all inbound aircraft**, including:
 - Current position and altitude  
 - Assigned STAR and runway  
-- Aircraft type  
+- Route coordinates (including STAR points) 
+- Aircraft type
 
 This data is sent to the AMAN application in real time.
 
