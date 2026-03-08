@@ -14,7 +14,7 @@ This data is sent to the AMAN application in real time.
 
 For each inbound aircraft, AMAN estimates the remaining flight time from **current position to runway threshold**:
 
-- The route is split into **10-second segments**
+- The route is split into smaller segments for increased accuracy
 - For each segment, AMAN calculates:
   - Expected position
   - Altitude
