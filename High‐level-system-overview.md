@@ -16,7 +16,7 @@ For each inbound aircraft, AMAN estimates the remaining flight time from **curre
 
 - The route is split into smaller segments for increased accuracy
 - For each segment, AMAN calculates:
-  - Expected position
+  - Expected passing time
   - Altitude
   - Airspeed
 - Using **wind and temperature data above the airport**, airspeed is converted to **ground speed**
@@ -42,7 +42,10 @@ Once all inbound aircraft have an estimated landing time, AMAN builds and manage
 
 ---
 
-#### 3.2 Sequencing horizon (≈ 30 minutes before landing)  
+#### 3.2 Sequencing horizon
+
+For instance 1 hour before landing (configurable)
+
 **Purpose:** Active arrival management  
 
 - AMAN schedules **target landing times**
@@ -58,18 +61,21 @@ This is where controllers:
 
 ---
 
-#### 3.3 Locked horizon (≈ 10 minutes before landing)  
+#### 3.3 Locked horizon
+
+For instance 10 minutes before landing (configurable)
+
 **Purpose:** Stability close to touchdown  
 
 - The arrival sequence is **frozen**
-- No further resequencing occurs
+- No further re-sequencing occurs
 - Focus shifts to tactical control and final spacing  
 
 ---
 
 ### 4. Timeline & controller advisories
 
-Each aircraft is placed on a **runway timeline** based on its scheduled landing time.
+Each aircraft is placed on a **runway timeline** based on its **scheduled** landing time.
 
 If two aircraft are predicted to land too close together:
 - AMAN calculates the required spacing
