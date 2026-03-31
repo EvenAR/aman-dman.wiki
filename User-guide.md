@@ -8,7 +8,7 @@
 
 ### Feeder fix
 
-A feeder fix is a metering point 
+A feeder fix is a metering point of interest. STAR starting points are typically used as feeder fixes. ACC monitors these and will, when required, get time advisories and consider fixing these before handing traffic over to APP.
 
 ### Sequencing horizon
 
