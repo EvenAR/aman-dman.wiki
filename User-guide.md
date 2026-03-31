@@ -6,31 +6,37 @@
 
 ### Feeder fix
 
-A feeder fix is a metering point of interest. STAR starting points are typically used as feeder fixes. Typically ACC will monitor these and will act upon time advisories given by the AMAN before handing the aircraft over to the APP controller.
+A feeder fix is a metering point of interest. It can be the first fix on a sequencing leg or a point just outside the TMA (e.g., a STAR entry point). Typically, the ACC monitors a timeline for the feeder fixes within his/her area of responsibility and receives time advisories from the AMAN. The ACC may act on these advisories before handing the aircraft over to the APP controller.
 
 ### Sequencing horizon
 
-Aircraft are shown on the time scale based on the feeder fix or runway threshold STO (Scheduled Time Over). Ideally the STO is identical to the ETO (Estimated Time Over), but will be adjusted if needed to achieve sufficient spacing on final. When STO and ETO differs significantly, a time advisory will be shown to the controller (TTL - time-to-lose or TTG - time-to-gain).
+Aircraft are displayed on the timeline based on their Scheduled Time Over (STO) at either the feeder fix or the runway threshold.
 
-In the sequencing horizon the landing order is still uncertain and the sequence is frequently updated by comparing the ETO for each aircraft.
+Ideally, the STO matches the Estimated Time Over (ETO), but it may be adjusted to ensure sufficient spacing on final. When there is a significant difference between STO and ETO, a time advisory is shown to the controller:
+- TTL (time to lose)
+- TTG (time to gain)
 
+Within the sequencing horizon, the landing order is still uncertain and is frequently updated based on comparisons of each aircraft’s ETO.
 #### Direct routings
 
-When aircraft has been given a direct routing to a fix beyond the feeder fix (i.e. IAF, IF or an RNP AR point), the following will apply:
-- Feeder fix timelines: 
-  - label will be moved from STO at feeder fix, to _ETO abeam_ feeder fix. 
-  - TTL/TTG will be hidden since aircraft is no longer planned to pass feeder fix at STO, but instead it should pass at ETO.
+When an aircraft is given a direct routing to a fix beyond the feeder fix (e.g., IAF, IF, or an RNP AR point), the following applies:
+- Feeder fix timeline: 
+  - The label is moved from the feeder fix STO to the ETO abeam the feeder fix.
+  - TTL/TTG is hidden, since the aircraft is no longer planned to cross the feeder fix at STO, but instead at ETO.
 - Runway timelines: 
-  - label will remain at runway threshold STO. 
-  - TTL/TTG will still be there.
-- Line connecting the label to the time scale:
-  - A triangle will appear pointing towards the label (▶)
-- Calculation: actual ground speed will be used to calculate FF/threshold ETO, instead of predicted ground speed.
+  - The label remains at the runway threshold STO. 
+  - TTL/TTG is still displayed.
+- Connection line to the timeline:
+  - A triangle (▶) appears, pointing toward the label.
+- Calculation: Actual ground speed is used to calculate the ETO at the feeder fix and runway threshold, instead of predicted ground speed.
 
 ### Locked/frozen horizon
 
-In a point merge system frozen horizon is typically within the sequencing leg (fan). At ENGM this is around 19 NM from the merge point (IAF). When aircraft reaches this phase, the landing order is locked.
+In a point merge system, the frozen horizon is typically located within the sequencing leg (fan). At ENGM, this is approximately 19 NM from the merge point (IAF). When an aircraft reaches this phase, the landing order is locked.
 
 ### Modifying landing sequence
 
-Landing order can be modified by dragging a label in the AMAN user interface. The dragged label will stay locked on the timeline where it was placed and will no longer be moved or re-sequenced automatically if ETO changes. To indicate this a filled square symbol (■) will appear next to the label.
+The landing order can be modified by dragging a label in the AMAN user interface. Once moved, the label becomes locked at its new position on the timeline and will no longer be automatically updated or resequenced if the ETO changes.
+
+A filled square symbol (■) next to the label indicates that it is locked.
+
