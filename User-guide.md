@@ -4,7 +4,11 @@
 
 <img width="816" height="800" alt="image" src="https://github.com/user-attachments/assets/050e013f-cc90-46df-aa4c-6f2a1b3bc66a" />
 
-## Behaviour (to be implemented)
+## Important concepts (to be implemented)
+
+### Feeder fix
+
+A feeder fix is a metering point 
 
 ### Sequencing horizon
 
