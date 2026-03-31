@@ -33,4 +33,4 @@ In a point merge system frozen horizon is typically within the sequencing leg (f
 
 ### Modifying landing sequence
 
-Landing order can be modified by dragging a label in the AMAN user interface. The dragged label will stay locked on the timeline where it was placed and will no longer be moved or re-sequenced automatically if ETO changes. To indicate this the a filled square symbol (■) will appear next to the label.
+Landing order can be modified by dragging a label in the AMAN user interface. The dragged label will stay locked on the timeline where it was placed and will no longer be moved or re-sequenced automatically if ETO changes. To indicate this a filled square symbol (■) will appear next to the label.
