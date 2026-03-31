@@ -16,7 +16,7 @@ In the sequencing horizon the landing order is still uncertain and the sequence 
 
 #### Direct routings
 
-When aircraft has been given a direct routing to a fix beyond the feeder fix (e.g. IAF or IF), the following will apply:
+When aircraft has been given a direct routing to a fix beyond the feeder fix (i.e. IAF, IF or an RNP AR point), the following will apply:
 - Feeder fix timelines: 
   - label will be moved from STO at feeder fix, to _ETO abeam_ feeder fix. 
   - TTL/TTG will be hidden since aircraft is no longer planned to pass feeder fix at STO, but instead it should pass at ETO.
@@ -24,7 +24,7 @@ When aircraft has been given a direct routing to a fix beyond the feeder fix (e.
   - label will remain at runway threshold STO. 
   - TTL/TTG will still be there.
 - Line connecting the label to the time scale:
-  - A triangle will appear pointing towards the label (▶). This indicates that the aircraft has been assigned a direct to the IAF, IF or another RNP AR point.
+  - A triangle will appear pointing towards the label (▶)
 - Calculation: ground speed will be used instead of performance data to calculate ETO.
 
 ### Locked/frozen horizon
