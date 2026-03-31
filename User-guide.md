@@ -24,7 +24,7 @@ When aircraft has been given a direct routing to a fix beyond the feeder fix (e.
   - label will remain at runway threshold STO. 
   - TTL/TTG will still be there.
 - Line connecting the label to the time scale:
-  - A triangle will appear pointing towards the label (▶)
+  - A triangle will appear pointing towards the label (▶). This indicates that the aircraft has been assigned a direct to the IAF, IF or another RNP AR point.
 - Calculation: ground speed will be used instead of performance data to calculate ETO.
 
 ### Locked/frozen horizon
