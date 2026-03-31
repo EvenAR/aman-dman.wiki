@@ -1,10 +1,18 @@
-# TODO
+# WIP
 
 <img width="633" height="240" alt="image" src="https://github.com/user-attachments/assets/c055a6ca-2a0c-443b-9a03-5653ec496b0f" />
 
 <img width="816" height="800" alt="image" src="https://github.com/user-attachments/assets/050e013f-cc90-46df-aa4c-6f2a1b3bc66a" />
 
-## Direct routings (to be implemented)
+## Behaviour (to be implemented)
+
+### Sequencing horizon
+
+Aircraft are shown on the time scale based on the feeder fix or runway threshold STO (Scheduled Time Over). Ideally the STO is identical to the ETO (Estimated Time Over), but will be adjusted if needed to achieve sufficient spacing on final. When STO and ETO differs significantly, a time advisory will be shown to the controller (TTL - time-to-lose or TTG - time-to-gain).
+
+In the sequencing horizon the landing order is still uncertain and the sequence is frequently updated by comparing the ETO for each aircraft.
+
+#### Direct routings
 
 When aircraft has been given a direct routing to a fix beyond the feeder fix (e.g. IAF or IF), the following will apply:
 - Feeder fix timelines: 
@@ -17,4 +25,9 @@ When aircraft has been given a direct routing to a fix beyond the feeder fix (e.
   - A triangle will appear pointing towards the label (▶)
 - Calculation: ground speed will be used instead of performance data to calculate ETO.
 
-ℹ️ In a point merge system frozen horizon is within the sequencing leg (fan)
+### Locked/frozen horizon
+
+In a point merge system frozen horizon is within the sequencing leg (fan). At ENGM this is around 19 NM from the merge point (IAF). When aircraft reaches this phase, the landing order is decided.
+
+
+
