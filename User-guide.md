@@ -25,7 +25,7 @@ When aircraft has been given a direct routing to a fix beyond the feeder fix (i.
   - TTL/TTG will still be there.
 - Line connecting the label to the time scale:
   - A triangle will appear pointing towards the label (▶)
-- Calculation: ground speed will be used instead of performance data to calculate ETO.
+- Calculation: ground speed will be used to calculate FF/threshold ETO, instead of performance data.
 
 ### Locked/frozen horizon
 
