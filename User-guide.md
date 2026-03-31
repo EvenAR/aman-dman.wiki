@@ -6,7 +6,7 @@
 
 ### Feeder fix
 
-A feeder fix is a metering point of interest. STAR starting points are typically used as feeder fixes. ACC monitors these and will, when required, get time advisories and consider fixing these before handing traffic over to APP.
+A feeder fix is a metering point of interest. STAR starting points are typically used as feeder fixes. Typically ACC will monitor these and will act upon time advisories given by the AMAN before handing the aircraft over to the APP controller.
 
 ### Sequencing horizon
 
@@ -29,7 +29,8 @@ When aircraft has been given a direct routing to a fix beyond the feeder fix (e.
 
 ### Locked/frozen horizon
 
-In a point merge system frozen horizon is within the sequencing leg (fan). At ENGM this is around 19 NM from the merge point (IAF). When aircraft reaches this phase, the landing order is locked.
+In a point merge system frozen horizon is typically within the sequencing leg (fan). At ENGM this is around 19 NM from the merge point (IAF). When aircraft reaches this phase, the landing order is locked.
 
+### Modifying landing sequence
 
-
+Landing order can be modified by dragging a label in the AMAN user interface. The dragged label will stay locked on the timeline where it was placed and will no longer be moved or re-sequenced automatically if ETO changes. To indicate this the a filled square symbol (■) will appear next to the label.
