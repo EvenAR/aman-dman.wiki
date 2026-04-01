@@ -31,7 +31,7 @@ When an aircraft is given a direct routing to the IAF (merge point) or IF, the f
 - Calculation: Actual ground speed is used to calculate the ETO at the feeder fix and runway threshold, instead of predicted ground speed.
 
 Any other direct routing to an RNP AR (STAR) point:
-- A circle (⏺) will appear next to the aircraft label
+- A circle (●) will appear next to the aircraft label
 
 ### Locked/frozen horizon
 
