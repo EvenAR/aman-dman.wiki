@@ -19,7 +19,7 @@ Ideally, the STO matches the Estimated Time Over (ETO), but it may be adjusted t
 Within the sequencing horizon, the landing order is still uncertain and is frequently updated based on comparisons of each aircraft’s ETO.
 #### Direct routings
 
-When an aircraft is given a direct routing to a fix beyond the feeder fix (e.g., IAF, IF, or an RNP AR point), the following applies:
+When an aircraft is given a direct routing to the IAF (merge point) or IF, the following applies:
 - Feeder fix timeline: 
   - The label is moved from the feeder fix STO to the ETO abeam the feeder fix.
   - TTL/TTG is hidden, since the aircraft is no longer planned to cross the feeder fix at STO, but instead at ETO.
@@ -29,6 +29,9 @@ When an aircraft is given a direct routing to a fix beyond the feeder fix (e.g.,
 - Connection line to the timeline:
   - A triangle (▶) appears, pointing toward the label.
 - Calculation: Actual ground speed is used to calculate the ETO at the feeder fix and runway threshold, instead of predicted ground speed.
+
+Any other direct routing to an RNP AR (STAR) point:
+- A circle (⏺) will appear next to the aircraft label
 
 ### Locked/frozen horizon
 
