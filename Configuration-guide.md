@@ -46,7 +46,7 @@ Metering points can be used to group and display aircraft by arrival entry fix r
 ```yaml
 airports:
   ENGM:
-    meteringPoints: ["LUNIP", "ADOPI", "ESEBA", "BELGU", "INREX", "RIPAM", "VALPU", "INSUV", "TITLA", "BAVAD"]
+    feederFixes: ["LUNIP", "ADOPI", "ESEBA", "BELGU", "INREX", "RIPAM", "VALPU", "INSUV", "TITLA", "BAVAD"]
 ```
 
 The master client calculates STA and ETA for each configured metering point and publishes them to slave clients. Slave clients can then configure timeline views based on those published times.
@@ -61,10 +61,8 @@ timelines:
   ENGM:
     - timelineTitle: "VALPU / INSUV"
       arrivalLabelLayoutId: osloArr
-      left:
-        meteringPoints: ["VALPU"]
-      right:
-        meteringPoints: ["INSUV"]
+      left: ["VALPU"]
+      right: ["INSUV"]
 ```
 
 ## `settings.yaml`
