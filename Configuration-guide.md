@@ -39,9 +39,9 @@ For runways that are part of the same system (dependent), arrivals will be sched
 
 By default all runways of an airport are considered to be a single system where all runways are dependent.
 
-### Metering points
+### Feeder fixes
 
-Metering points can be used to group and display aircraft by arrival entry fix rather than by runway. This is useful for modeling upstream arrival streams, showing where traffic enters the system, and building timelines around flow-in points instead of touchdown time.
+Feeder fixes can be used to group and display aircraft by arrival entry fix rather than by runway. This is useful for modeling upstream arrival streams, showing where traffic enters the system, and building timelines around flow-in points instead of touchdown time.
 
 ```yaml
 airports:
@@ -49,12 +49,12 @@ airports:
     feederFixes: ["LUNIP", "ADOPI", "ESEBA", "BELGU", "INREX", "RIPAM", "VALPU", "INSUV", "TITLA", "BAVAD"]
 ```
 
-The master client calculates STA and ETA for each configured metering point and publishes them to slave clients. Slave clients can then configure timeline views based on those published times.
+The master client calculates STA and ETA for each configured feeder fix and publishes them to slave clients. Slave clients can then configure timeline views based on those published times.
 
 > [!NOTE]  
-> TTL and TTG advisories are still based on the landing sequence and landing time, not the metering point time.
+> TTL and TTG advisories are still based on the landing sequence and landing time, not the feeder fix time.
 
-The metering points can be referenced in the timeline configurations in `settings.yaml`:
+The feeder fix can be referenced in the timeline configurations in `settings.yaml`:
 
 ```yaml
 timelines:
