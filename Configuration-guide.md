@@ -39,6 +39,11 @@ lockedHorizon: PT10M
 
 Named polygons used for `sequencingArea` and `frozenSequenceArea`. Boundary points use EuroScope coordinate format and must form a closed polygon (last point = first point).
 
+- **Sequencing area = where order is built.**
+  This should cover feeder routes and inbound flows where aircraft are still being arranged and can be resequenced.
+- **Frozen area = where order is fixed.**
+  Typically starts at the point where sequencing is physically executed (e.g. Point Merge arcs or final vectoring area).
+
 > [!TIP]
 > Use the dot-command `.sline2` in EuroScope ([see docs](https://www.euroscope.hu/wp/command-line-reference/)) do generate the coordinates. After pasting it into the `yaml` file, make sure you manually "close" the polygon by creating a line from the last coordinate to the first coordinate (see example below) 
 
