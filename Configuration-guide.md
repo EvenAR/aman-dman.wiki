@@ -1,36 +1,82 @@
-This application comes with a set of config files. See example configurations [here](https://github.com/EvenAR/aman-dman/tree/main/aman-dman-client/config). When downloading the release files you will find `*.schema.yaml`-files where all possible values are listed. 
+# Configuration
+
+Example configs are available [here](https://github.com/EvenAR/aman-dman/tree/main/aman-dman-client/config). The release also includes `*.schema.yaml` files listing all available options.
 
 > [!TIP]
-> Install the [VSCode YAML extension from Red Hat](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml) to get help writing valid config files.
+> Install the [YAML extension by Red Hat](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml) for VS Code to get autocompletion and validation while editing config files.
 
-## `airports.yaml`
+## `airports/<icao>.yaml`
 
-This contains the core configuration for each airport.
+One file per airport. At minimum you need the airport location and runway threshold locations. These are used for wind fetching and trajectory calculations.
 
-As a minimum, you must define:
-- the airport location: this is used for fetching wind information
-- runway threshold locations: these are used as the last point in the descent trajectory calculations
+```yaml
+# ENGM.yaml
+location:
+  latitude: 60.19250943987119
+  longitude: 11.096549971455543
+
+runwayThresholds:
+  19L:
+    location:
+      latitude: 60.20116653568569
+      longitude: 11.12244616482607
+    elevation: 681
+    trueHeading: 196
+```
 
 ### Sequencing horizons
 
-Custom time horizons can be configured per airport using the [ISO_8601 duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations). Time from  
+Controls how far out aircraft enter the active sequence and the locked window. Uses [ISO 8601 duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations).
 
 ```yaml
-sequencingHorizon: PT30M 
+# ENGM.yaml
+sequencingHorizon: PT60M
 lockedHorizon: PT10M
 ```
 
-### Independent Runway Systems
+### Areas
 
-In the airports.yaml, you can also define independent runway systems.
+Named polygons used for `sequencingArea` and `frozenSequenceArea`. Boundary points use EuroScope coordinate format and must form a closed polygon (last point = first point).
 
-```yml
-independentRunwaySystems:
-  - ["07L"]
-  - ["07C", "07R"]
-  - ["25R"]
-  - ["25C", "25L"]
+> [!TIP]
+> Use the dot-command `.sline2` in EuroScope ([see docs](https://www.euroscope.hu/wp/command-line-reference/)) do generate the coordinates. After pasting it into the `yaml` file, make sure you manually "close" the polygon by creating a line from the last coordinate to the first coordinate (see example below) 
+
+```yaml
+# ENGM.yaml
+areas:
+  commonFrozenArea:
+    ceilingFt: 13000
+    boundary:
+      - N062.10.29.357 E006.13.22.264 N062.08.59.956 E015.50.34.198  # .sline2 output
+      - N062.08.59.956 E015.50.34.198 N056.33.44.708 E016.01.03.869  # .sline2 output
+      - N056.33.44.708 E016.01.03.869 N056.37.28.211 E005.45.38.132  # .sline2 output
+      - N056.37.28.211 E005.45.38.132 N062.10.29.357 E006.13.22.264  # last coordinate -> first coordinate
 ```
+
+### Arrival profiles
+
+Defines expected speeds and altitudes along each STAR, used to improve trajectory accuracy. Runway patterns and arrival names support wildcards (`*`).
+
+```yaml
+# ENGM.yaml
+arrivalProfiles:
+  19*:
+    - arrivalName: "*"
+      sequencingArea: commonSequencingArea   # AMAN will be working on the arrival sequence for aircraft inside this area
+      frozenSequenceArea: commonFrozenArea   # When aircraft enters this area, the arrival order is locked
+      
+      fixes:
+        - { fix: TITLA, speed: 200, altitude: 5000, role: IAF }
+        - { fix: BAVAD, speed: 200, altitude: 5000, role: IAF }
+        - { fix: OSPAD, speed: 190, altitude: 4000, role: IF }
+    - arrivalName: "RIPAM*"
+      fixes:
+        - { fix: GM451, speed: 250, altitude: 12000 }
+```
+
+Make sure fix names match exactly what's in your EuroScope `.ese` sector file.
+
+### Independent runway systems
 
 Aircraft approaching runways in different runway systems will be treated as independent for the sequencing logic.
 For example, aircraft approaching 07L and 07R are independent while 07C and 07R are treated as dependent.
@@ -39,37 +85,64 @@ For runways that are part of the same system (dependent), arrivals will be sched
 
 By default all runways of an airport are considered to be a single system where all runways are dependent.
 
+```yaml
+# EDDF.yaml
+independentRunwaySystems:
+  - ["07L"]
+  - ["07C", "07R"]
+  - ["25R"]
+  - ["25C", "25L"]
+```
+
 ### Feeder fixes
 
 Feeder fixes can be used to group and display aircraft by arrival entry fix rather than by runway. This is useful for modeling upstream arrival streams, showing where traffic enters the system, and building timelines around flow-in points instead of touchdown time.
 
 ```yaml
-airports:
-  ENGM:
-    feederFixes: ["LUNIP", "ADOPI", "ESEBA", "BELGU", "INREX", "RIPAM", "VALPU", "INSUV", "TITLA", "BAVAD"]
+# ENGM.yaml
+feederFixes: ["LUNIP", "ADOPI", "ESEBA", "BELGU", "INREX", "RIPAM", "VALPU", "INSUV", "TITLA", "BAVAD"]
+feederFixTimelineArrivalLabelLayoutId: "osloArr"
 ```
 
-The master client calculates STA and ETA for each configured feeder fix and publishes them to slave clients. Slave clients can then configure timeline views based on those published times.
 
-> [!NOTE]  
-> TTL and TTG advisories are still based on the landing sequence and landing time, not the feeder fix time.
+> [!NOTE]
+> TTL/TTG advisories are still based on landing time, not feeder fix time.
 
-The feeder fix can be referenced in the timeline configurations in `settings.yaml`:
+## `settings.yaml`
+
+General app settings, label layouts, and the connection config.
+
+```yaml
+connectionConfig:
+  atcClient:
+    host: "localhost"
+    port: 12345
+  masterSlaveApi:
+    host: "https://aman-dman-api.fly.dev"
+
+arrivalLabelLayouts:
+  osloArr:
+    - { src: assignedRunway, w: 4 }
+    - { src: callSign, w: 8 }
+    - { src: distanceBehindPreceding, w: 5, align: right }
+```
+
+## `timelines.yaml`
+
+Defines the timeline views shown in the app. Timelines can be runway-based or feeder-fix-based.
 
 ```yaml
 timelines:
   ENGM:
-    - timelineTitle: "VALPU / INSUV"
-      arrivalLabelLayoutId: osloArr
-      left: ["VALPU"]
-      right: ["INSUV"]
+    defaults:
+      defaultArrivalLabelLayoutId: "osloArr"
+      defaultDepartureLabelLayoutId: "osloDep"
+    runwayBased:
+      - timelineTitle: "19R/19L"
+        left: ["19R"]
+        right: ["19L"]
+    feederFixBased:
+      - timelineTitle: "VALPU / INSUV"
+        left: ["VALPU"]
+        right: ["INSUV"]
 ```
-
-## `settings.yaml`
-
-This defines general application settings and timeline configurations for each airport.
-
-
-## `stars/<airport-icao>.yaml`
-
-These files should define typical altitudes and airspeed along each STAR for an airport. This will make descent trajectories and estimated landing times more accurate. Make sure the STAR names and fixes match exactly with the ones defined in the EuroScope .ese sector file. If the STAR names contains special characters you should also make sure that the yaml file is saved with [ANSI/Windows-1252 character encoding](http://www.alanwood.net/demos/ansi.html).
