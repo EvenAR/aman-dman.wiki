@@ -25,7 +25,7 @@ runwayThresholds:
 ### Sequencing horizons
 
 > [!TIP]
-> For more flexibility, use areas (described below)
+> For more flexibility, use areas (described below). When areas are defined, these time horizons are not used.
 
 Controls how far out aircraft enter the active sequence and the locked window. Uses [ISO 8601 duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations).
 
