@@ -51,7 +51,7 @@ Named polygons used for `sequencingArea` and `frozenSequenceArea`. Boundary poin
 # ENGM.yaml
 areas:
   commonFrozenArea:
-    ceilingFt: 13000
+    ceilingFt: 13000  # Optional: don't include aircraft above this altitude
     boundary:
       - N062.10.29.357 E006.13.22.264 N062.08.59.956 E015.50.34.198  # .sline2 output
       - N062.08.59.956 E015.50.34.198 N056.33.44.708 E016.01.03.869  # .sline2 output
