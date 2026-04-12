@@ -40,7 +40,7 @@ lockedHorizon: PT10M
 Named polygons used for `sequencingArea` and `frozenSequenceArea`. Boundary points use EuroScope coordinate format and must form a closed polygon (last point = first point).
 
 - **Sequencing area = where order is built.**
-  This should cover feeder routes and inbound flows where aircraft are still being arranged and can be resequenced.
+  This should cover feeder routes and inbound flows where aircraft are still being arranged and can be resequenced. This is where AMAN starts giving TTL/TTG advisories.
 - **Frozen area = where order is fixed.**
   Typically starts at the point where sequencing is physically executed (e.g. Point Merge arcs or final vectoring area).
 
