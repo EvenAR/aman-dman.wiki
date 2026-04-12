@@ -24,6 +24,9 @@ runwayThresholds:
 
 ### Sequencing horizons
 
+> [!TIP]
+> For more flexibility, use areas (described below)
+
 Controls how far out aircraft enter the active sequence and the locked window. Uses [ISO 8601 duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations).
 
 ```yaml
@@ -53,26 +56,22 @@ areas:
 
 ### Arrival profiles
 
-Defines expected speeds and altitudes along each STAR, used to improve trajectory accuracy. Runway patterns and arrival names support wildcards (`*`).
+Defines expected speeds and altitudes along each STAR, used to improve trajectory accuracy. Runway patterns and arrival names support multiple wildcards (`*`). Profiles are evaluated in order, top to bottom. For a given aircraft, all profiles whose `arrivalName` pattern matches are applied, with later entries overriding earlier ones fix by fix.
 
 ```yaml
 # ENGM.yaml
 arrivalProfiles:
   19*:
-    - arrivalName: "*"
+    - arrivalName: "*"                       # applies to all arrivals — sets the baseline
       sequencingArea: commonSequencingArea   # AMAN will be working on the arrival sequence for aircraft inside this area
       frozenSequenceArea: commonFrozenArea   # When aircraft enters this area, the arrival order is locked
-      
       fixes:
-        - { fix: TITLA, speed: 200, altitude: 5000, role: IAF }
-        - { fix: BAVAD, speed: 200, altitude: 5000, role: IAF }
-        - { fix: OSPAD, speed: 190, altitude: 4000, role: IF }
-    - arrivalName: "RIPAM*"
+        - { fix: TITLA, speed: 200, altitude: 5000 }
+        - { fix: OSPAD, speed: 180, altitude: 4000 }
+    - arrivalName: "RIPAM*"                  # also matches RIPAM arrivals — overrides/adds fixes
       fixes:
         - { fix: GM451, speed: 250, altitude: 12000 }
 ```
-
-Make sure fix names match exactly what's in your EuroScope `.ese` sector file.
 
 ### Independent runway systems
 
