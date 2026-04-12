@@ -1,5 +1,3 @@
-# Configuration
-
 Example configs are available [here](https://github.com/EvenAR/aman-dman/tree/main/aman-dman-client/config). The release also includes `*.schema.yaml` files listing all available options.
 
 > [!TIP]
